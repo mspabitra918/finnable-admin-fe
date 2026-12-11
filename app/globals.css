@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Same brand tokens as finnable-loans-frontend/app/globals.css */
+@theme {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #fdf2f4;
+  --color-brand-100: #fbe4e8;
+  --color-brand-200: #f6c9d2;
+  --color-brand-300: #ee9eae;
+  --color-brand-400: #e26b84;
+  --color-brand-500: #d24d66;
+  --color-brand-600: #c8475c;
+  --color-brand-700: #a3324a;
+  --color-brand-800: #872c41;
+  --color-brand-900: #72283b;
+
+  --color-ink: #2d2d3a;
+}
+
+body { color: var(--color-ink); }
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-toast-in { animation: toast-in 160ms ease-out; }
