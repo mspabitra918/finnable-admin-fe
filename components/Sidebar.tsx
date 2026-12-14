@@ -24,7 +24,7 @@ const NAV: {
   icon: keyof typeof ICONS;
   roles?: Role[];
 }[] = [
-  { href: "/", label: "Dashboard", icon: "dashboard" },
+  // { href: "/", label: "Dashboard", icon: "dashboard" },
   { href: "/applications", label: "Applications", icon: "applications" },
   { href: "/messages", label: "Messages", icon: "messages" },
   { href: "/users", label: "Team", icon: "users", roles: ["admin"] },
@@ -111,7 +111,8 @@ function UserMenu({ onNavigate }: { onNavigate: () => void }) {
   useEffect(() => {
     if (!open) return;
     const onClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node))
+        setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("mousedown", onClick);
@@ -144,10 +145,17 @@ function UserMenu({ onNavigate }: { onNavigate: () => void }) {
               onNavigate();
             }}
             className={`mx-1.5 mt-1.5 flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition ${
-              onAccount ? "bg-brand-50 text-brand-700" : "text-gray-700 hover:bg-gray-50 hover:text-ink"
+              onAccount
+                ? "bg-brand-50 text-brand-700"
+                : "text-gray-700 hover:bg-gray-50 hover:text-ink"
             }`}
           >
-            <svg viewBox="0 0 24 24" className={`h-5 w-5 ${onAccount ? "text-brand-600" : "text-gray-400"}`} fill="currentColor" aria-hidden>
+            <svg
+              viewBox="0 0 24 24"
+              className={`h-5 w-5 ${onAccount ? "text-brand-600" : "text-gray-400"}`}
+              fill="currentColor"
+              aria-hidden
+            >
               <path d={ICONS.account} />
             </svg>
             My account
@@ -157,7 +165,12 @@ function UserMenu({ onNavigate }: { onNavigate: () => void }) {
             onClick={logout}
             className="mx-1.5 mb-0.5 flex w-[calc(100%-0.75rem)] items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-gray-700 transition hover:bg-red-50 hover:text-red-700"
           >
-            <svg viewBox="0 0 24 24" className="h-5 w-5 text-gray-400" fill="currentColor" aria-hidden>
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5 text-gray-400"
+              fill="currentColor"
+              aria-hidden
+            >
               <path d="M10 17v-3H3v-4h7V7l5 5-5 5Zm3-14h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6v-2h6V5h-6V3Z" />
             </svg>
             Sign out
@@ -176,10 +189,21 @@ function UserMenu({ onNavigate }: { onNavigate: () => void }) {
         </div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold">{user.name}</p>
-          <p className="truncate text-xs capitalize text-gray-500">{user.role}</p>
+          <p className="truncate text-xs capitalize text-gray-500">
+            {user.role}
+          </p>
         </div>
-        <svg viewBox="0 0 20 20" className={`h-4 w-4 shrink-0 text-gray-400 transition-transform ${open ? "rotate-180" : ""}`} fill="currentColor" aria-hidden>
-          <path fillRule="evenodd" d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.83l-3.71 3.94a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z" clipRule="evenodd" />
+        <svg
+          viewBox="0 0 20 20"
+          className={`h-4 w-4 shrink-0 text-gray-400 transition-transform ${open ? "rotate-180" : ""}`}
+          fill="currentColor"
+          aria-hidden
+        >
+          <path
+            fillRule="evenodd"
+            d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.83l-3.71 3.94a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+            clipRule="evenodd"
+          />
         </svg>
       </button>
     </div>
